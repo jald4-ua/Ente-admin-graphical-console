@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Interfaz WPF. Sin paquetes NuGet: solo .NET y la biblioteca EnteAdmin.Core. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>EnteAdmin</AssemblyName>
+    <RootNamespace>EnteAdmin.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>EnteAdmin.ico</ApplicationIcon>
+    <Product>Ente Admin (local)</Product>
+    <AssemblyTitle>Ente Admin (local)</AssemblyTitle>
+  </PropertyGroup>
+
+  <!-- Un solo .exe que no necesita tener .NET instalado. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EnteAdmin.Core\EnteAdmin.Core.csproj" />
+    <None Update="EnteAdmin.settings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Resource Include="EnteAdmin.ico" />
+  </ItemGroup>
+</Project>

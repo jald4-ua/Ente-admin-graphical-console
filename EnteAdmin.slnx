@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EnteAdmin.App/EnteAdmin.App.csproj" />
+    <Project Path="src/EnteAdmin.Core/EnteAdmin.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EnteAdmin.Core.Tests/EnteAdmin.Core.Tests.csproj" />
+    <Project Path="tests/FakeEnteCli/FakeEnteCli.csproj" />
+  </Folder>
+</Solution>
